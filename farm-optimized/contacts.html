@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — Фермерский магазин</title>
+  <link rel="preload" href="css/shared.css" as="style" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/skeleton.css"></noscript>
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-wrap">
+    <div class="container contacts-page">
+      <nav class="breadcrumb">
+        <a href="index.html">Главная</a><span>/</span>
+        <span>Контакты</span>
+      </nav>
+      <h1 class="page-title">Контакты</h1>
+
+      <div class="contacts-grid">
+        <!-- контакная информация -->
+        <div class="contacts-info">
+          <div class="contact-card">
+            
+            <div>
+              <h3>Адрес</h3>
+              <p>ул. Фермерская, д. 67<br>Иркутск, 664000</p>
+            </div>
+          </div>
+          <div class="contact-card">
+          
+            <div>
+              <h3>Телефон</h3>
+              <a href="tel:+74951234567">+7 (950) 123-45-67</a>
+              <p class="contact-note">Пн–Вс, 8:00–20:00</p>
+            </div>
+          </div>
+          <div class="contact-card">
+          
+            <div>
+              <h3>Email</h3>
+              <a href="mailto:hello@ferma.ru">ferma.ikr@gmail.com</a>
+              <p class="contact-note">Ответим в течение 2 часов</p>
+            </div>
+          </div>
+          <div class="contact-card">
+            
+            <div>
+              <h3>Режим работы</h3>
+              <p>Пн–Вс: 8:00–20:00</p>
+              <p class="contact-note">Самовывоз доступен ежедневно</p>
+            </div>
+          </div>
+
+          <div class="map-placeholder">
+            <div class="map-pin">📍</div>
+            <p>Иркутск, ул. Фермерская, д. 67</p>
+          </div>
+        </div>
+
+        <!-- тип нам пишут тут мб -->
+        <div class="contact-form-wrap">
+          <h2>Напишите нам</h2>
+          <p class="form-intro">Есть вопрос или предложение? Мы рады каждому сообщению.</p>
+
+          <div id="formSuccess" class="form-success" style="display:none">
+            
+            <h3>Сообщение отправлено!</h3>
+            <p>Мы свяжемся с вами в ближайшее время.</p>
+          </div>
+
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="cName">Ваше имя *</label>
+              <input id="cName" type="text" required placeholder="Иван Иванов">
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email *</label>
+              <input id="cEmail" type="email" required placeholder="ваш@email.ru">
+            </div>
+            <div class="form-group">
+              <label for="cTopic">Тема</label>
+              <select id="cTopic">
+                <option value="">Выберите тему...</option>
+                <option value="order">Вопрос о заказе</option>
+                <option value="delivery">Доставка</option>
+                <option value="product">О продукции</option>
+                <option value="visit">Экскурсия на ферму</option>
+                <option value="other">Другое</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cMessage">Сообщение *</label>
+              <textarea id="cMessage" required placeholder="Ваш вопрос или предложение..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Отправить сообщение</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-section">
+        <h2 class="section-title">Частые вопросы</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Как оформить заказ?</summary>
+            <p>Добавьте товары в корзину, войдите в личный кабинет и нажмите «Оформить заказ». Укажите адрес и желаемое время доставки.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Какие районы охватывает доставка?</summary>
+            <p>Доставляем по всему Иркутску и ближайшим пригородам. Доставка бесплатна при заказе от 1 000 ₽.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли приехать и купить самому?</summary>
+            <p>Да! Самовывоз доступен ежедневно с 8:00 до 20:00. Адрес: ул. Фермерская, д. 67, Иркутск.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как долго хранятся продукты?</summary>
+            <p>Молочные продукты — 3–7 суток. Мясо — 2–3 суток охлаждённое. Крупы — до 12 месяцев. Удобрения — без ограничений.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Есть ли возможность экскурсии на ферму?</summary>
+            <p>Конечно! Мы рады гостям. Свяжитесь с нами через форму или по телефону, и мы договоримся о времени визита.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/optimization.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const msg = document.getElementById('cMessage').value.trim();
+      if (!name || !email || !msg) { showNotification('Заполните обязательные поля', 'error'); return; }
+
+      const btn = this.querySelector('.submit-btn');
+      btn.textContent = 'Отправляем...';
+      btn.disabled = true;
+      setTimeout(() => {
+        this.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'flex';
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

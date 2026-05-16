@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оформление заказа — Фермерский магазин</title>
+  <link rel="preload" href="css/shared.css" as="style" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/skeleton.css"></noscript>
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-wrap">
+    <div class="container checkout-page">
+      <nav class="breadcrumb">
+        <a href="index.html">Главная</a><span>/</span>
+        <a href="cart.html">Корзина</a><span>/</span>
+        <span>Оформление</span>
+      </nav>
+      <h1 class="page-title">Оформление заказа</h1>
+
+      <!-- SUCCESS STATE -->
+      <div class="success-screen" id="successScreen" style="display:none">
+        <div class="success-icon">🎉</div>
+        <h2>Заказ принят!</h2>
+        <p>Спасибо за покупку! Мы свяжемся с вами в ближайшее время для подтверждения доставки.</p>
+        <div class="success-order-num" id="orderNum"></div>
+        <a href="catalog.html" class="btn-primary-link">Продолжить покупки</a>
+      </div>
+
+      <!-- CHECKOUT FORM -->
+      <div class="checkout-grid" id="checkoutGrid">
+
+        <!-- FORM -->
+        <div class="checkout-form-wrap">
+          <div class="checkout-section">
+            <h2>Данные получателя</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="chName">Имя *</label>
+                <input id="chName" type="text" placeholder="Иван Иванов" required>
+              </div>
+              <div class="form-group">
+                <label for="chPhone">Телефон *</label>
+                <input id="chPhone" type="tel" placeholder="+7 (999) 123-45-67" required>
+              </div>
+              <div class="form-group form-full">
+                <label for="chEmail">Email</label>
+                <input id="chEmail" type="email" placeholder="ваш@email.ru">
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-section">
+            <h2>Способ получения</h2>
+            <div class="delivery-options">
+              <label class="delivery-opt">
+                <input type="radio" name="delivery" value="delivery" checked>
+                <div class="delivery-opt-body">
+                  <strong>🚚 Доставка</strong>
+                  <span>По городу, бесплатно от 1 000 ₽</span>
+                </div>
+              </label>
+              <label class="delivery-opt">
+                <input type="radio" name="delivery" value="pickup">
+                <div class="delivery-opt-body">
+                  <strong>🏪 Самовывоз</strong>
+                  <span>ул. Фермерская, 1, Иркутск</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-section" id="addressSection">
+            <h2>Адрес доставки</h2>
+            <div class="form-grid">
+              <div class="form-group form-full">
+                <label for="chAddress">Улица, дом, квартира *</label>
+                <input id="chAddress" type="text" placeholder="ул. Ленина, д. 1, кв. 10">
+              </div>
+              <div class="form-group">
+                <label for="chCity">Город</label>
+                <input id="chCity" type="text" placeholder="Иркутск" value="Иркутск">
+              </div>
+              <div class="form-group">
+                <label for="chDate">Желаемая дата</label>
+                <input id="chDate" type="date">
+              </div>
+              <div class="form-group form-full">
+                <label for="chComment">Комментарий к заказу</label>
+                <textarea id="chComment" placeholder="Дополнительные пожелания..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-section">
+            <h2>Способ оплаты</h2>
+            <div class="payment-options">
+              <label class="payment-opt active-opt">
+                <input type="radio" name="payment" value="cash" checked>
+                <span>💵 Наличными при получении</span>
+              </label>
+              <label class="payment-opt">
+                <input type="radio" name="payment" value="card">
+                <span>💳 Картой при получении</span>
+              </label>
+              <label class="payment-opt">
+                <input type="radio" name="payment" value="online">
+                <span>🔒 Онлайн-оплата</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDER SUMMARY -->
+        <div class="checkout-summary">
+          <h2>Ваш заказ</h2>
+          <div class="checkout-items" id="checkoutItems"></div>
+          <div class="checkout-total-block">
+            <div class="checkout-total-row">
+              <span>Товары</span>
+              <span id="checkoutSubtotal"></span>
+            </div>
+            <div class="checkout-total-row">
+              <span>Доставка</span>
+              <span id="checkoutDelivery">Бесплатно</span>
+            </div>
+            <div class="checkout-total-row total-final">
+              <strong>Итого</strong>
+              <strong id="checkoutTotal"></strong>
+            </div>
+          </div>
+          <button class="place-order-btn" id="placeOrderBtn" onclick="placeOrder()">
+            Подтвердить заказ ✓
+          </button>
+          <p class="checkout-note">Нажимая кнопку, вы соглашаетесь с условиями обработки данных</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/optimization.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script>
+    function renderCheckoutSummary() {
+      const items = Cart.get();
+      const itemsEl = document.getElementById('checkoutItems');
+      const subtotalEl = document.getElementById('checkoutSubtotal');
+      const totalEl = document.getElementById('checkoutTotal');
+
+      if (items.length === 0) {
+        window.location.href = 'cart.html';
+        return;
+      }
+
+      itemsEl.innerHTML = items.map(item => {
+        const p = PRODUCTS.find(pr => pr.id === item.id);
+        if (!p) return '';
+        return `
+          <div class="checkout-item">
+            <img src="${p.image}" alt="${p.name}"
+                 onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=60&h=60&fit=crop'">
+            <div class="checkout-item-info">
+              <span class="checkout-item-name">${p.name}</span>
+              <span class="checkout-item-qty">× ${item.quantity}</span>
+            </div>
+            <span class="checkout-item-price">${p.price * item.quantity} ₽</span>
+          </div>
+        `;
+      }).join('');
+
+      const total = Cart.total();
+      subtotalEl.textContent = `${total} ₽`;
+      totalEl.textContent = `${total} ₽`;
+    }
+
+    function placeOrder() {
+      const name = document.getElementById('chName').value.trim();
+      const phone = document.getElementById('chPhone').value.trim();
+      const delivery = document.querySelector('[name=delivery]:checked')?.value;
+
+      if (!name) { showNotification('Введите ваше имя', 'error'); return; }
+      if (!phone) { showNotification('Введите телефон', 'error'); return; }
+      if (delivery === 'delivery') {
+        const addr = document.getElementById('chAddress').value.trim();
+        if (!addr) { showNotification('Введите адрес доставки', 'error'); return; }
+      }
+
+      if (!Auth.isLoggedIn()) { openAuthModal(); return; }
+
+      // Simulate order placement
+      const btn = document.getElementById('placeOrderBtn');
+      btn.textContent = 'Обрабатываем...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        const orderNum = 'ФМ-' + Date.now().toString().slice(-6);
+        document.getElementById('orderNum').textContent = `Номер заказа: ${orderNum}`;
+        document.getElementById('checkoutGrid').style.display = 'none';
+        document.getElementById('successScreen').style.display = 'flex';
+        Cart.clear();
+      }, 1200);
+    }
+
+    // Toggle address section based on delivery method
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCheckoutSummary();
+
+      // Set min date to today
+      const dateInput = document.getElementById('chDate');
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+      dateInput.value = today;
+
+      // Prefill email if logged in
+      const user = Auth.getUser();
+      if (user.email) document.getElementById('chEmail').value = user.email;
+
+      document.querySelectorAll('[name=delivery]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          document.getElementById('addressSection').style.display =
+            radio.value === 'delivery' ? 'block' : 'none';
+        });
+      });
+
+      document.querySelectorAll('.payment-opt').forEach(opt => {
+        opt.addEventListener('click', () => {
+          document.querySelectorAll('.payment-opt').forEach(o => o.classList.remove('active-opt'));
+          opt.classList.add('active-opt');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

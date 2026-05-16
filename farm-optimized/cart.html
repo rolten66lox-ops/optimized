@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корзина — Фермерский магазин</title>
+  <link rel="preload" href="css/shared.css" as="style" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/skeleton.css"></noscript>
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-wrap">
+    <div class="container cart-page">
+      <nav class="breadcrumb">
+        <a href="index.html">Главная</a><span>/</span>
+        <span>Корзина</span>
+      </nav>
+      <h1 class="page-title">Корзина</h1>
+
+      <!-- EMPTY STATE -->
+      <div class="empty-state" id="cartEmpty" style="display:none">
+        <div class="empty-icon">🛒</div>
+        <h3>Корзина пуста</h3>
+        <p>Добавьте товары из каталога, чтобы оформить заказ</p>
+        <a href="catalog.html" class="btn-primary-link">Перейти в каталог</a>
+      </div>
+
+      <!-- CART CONTENT -->
+      <div class="cart-content" id="cartContent">
+        <div class="cart-items" id="cartItemsList"></div>
+
+        <div class="cart-sidebar">
+          <div class="order-summary">
+            <h2>Ваш заказ</h2>
+            <div class="summary-rows" id="summaryRows"></div>
+            <div class="summary-total">
+              <span>Итого:</span>
+              <strong id="cartTotal">0 ₽</strong>
+            </div>
+            <a href="checkout.html" class="checkout-btn" id="checkoutBtn">Оформить заказ →</a>
+            <a href="catalog.html" class="continue-link">← Продолжить покупки</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/optimization.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script>
+    function renderCart() {
+      const items = Cart.get();
+      const emptyEl = document.getElementById('cartEmpty');
+      const contentEl = document.getElementById('cartContent');
+      const listEl = document.getElementById('cartItemsList');
+      const summaryEl = document.getElementById('summaryRows');
+      const totalEl = document.getElementById('cartTotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      if (items.length === 0) {
+        emptyEl.style.display = 'block';
+        contentEl.style.display = 'none';
+        return;
+      }
+      emptyEl.style.display = 'none';
+      contentEl.style.display = 'grid';
+
+      // Render items
+      listEl.innerHTML = items.map(item => {
+        const p = PRODUCTS.find(pr => pr.id === item.id);
+        if (!p) return '';
+        return `
+          <div class="cart-row" data-id="${p.id}">
+            <div class="cart-row-img">
+              <img src="${p.image}" alt="${p.name}" loading="lazy"
+                   onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=120&h=120&fit=crop'">
+            </div>
+            <div class="cart-row-info">
+              <h3>${p.name}</h3>
+              <p>${p.description}</p>
+              <p class="cart-row-price-unit">${p.price} ₽ / ${p.unit}</p>
+            </div>
+            <div class="cart-row-qty">
+              <button class="qty-btn" onclick="cartChangeQty(${p.id}, -1)">−</button>
+              <span class="qty-val" id="qty-${p.id}">${item.quantity}</span>
+              <button class="qty-btn" onclick="cartChangeQty(${p.id}, 1)">+</button>
+            </div>
+            <div class="cart-row-subtotal">
+              <strong id="sub-${p.id}">${p.price * item.quantity} ₽</strong>
+            </div>
+            <button class="cart-row-remove" onclick="cartRemove(${p.id})" title="Удалить">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // Summary
+      const total = Cart.total();
+      summaryEl.innerHTML = items.map(item => {
+        const p = PRODUCTS.find(pr => pr.id === item.id);
+        if (!p) return '';
+        return `<div class="summary-row"><span>${p.name} × ${item.quantity}</span><span>${p.price * item.quantity} ₽</span></div>`;
+      }).join('');
+      totalEl.textContent = `${total} ₽`;
+
+      // Checkout button: require auth
+      checkoutBtn.addEventListener('click', (e) => {
+        if (!Auth.isLoggedIn()) {
+          e.preventDefault();
+          openAuthModal();
+        }
+      });
+    }
+
+    function cartChangeQty(id, delta) {
+      const items = Cart.get();
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      const newQty = item.quantity + delta;
+      if (newQty < 1) { cartRemove(id); return; }
+      Cart.updateQty(id, newQty);
+      // update UI without full re-render
+      const p = PRODUCTS.find(pr => pr.id === id);
+      document.getElementById(`qty-${id}`).textContent = newQty;
+      document.getElementById(`sub-${id}`).textContent = `${p.price * newQty} ₽`;
+      // update summary & total
+      renderCart();
+    }
+
+    function cartRemove(id) {
+      Cart.remove(id);
+      renderCart();
+      showNotification('Товар удалён из корзины');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCart();
+      window.addEventListener('cart:updated', renderCart);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фермерский магазин — Натуральные продукты</title>
+  <meta name="description" content="Фермерские продукты прямо с поля. Молоко, мясо, крупы, удобрения. Без химии и посредников.">
+  <link rel="preload" href="css/shared.css" as="style" onload="this.rel='stylesheet'">
+  <noscript>  <!-- Preload критических ресурсов -->
+  <link rel="preload" href="css/shared.css" as="style">
+  <link rel="preload" href="js/products.js" as="script">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/skeleton.css"></noscript>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <p class="hero-eyebrow">Прямо с фермы</p>
+          <h1 class="hero-title">Натуральные<br>продукты<br><em>с душой</em></h1>
+          <p class="hero-desc">Мы — фермерское хозяйство. Каждый продукт проходит путь от заботливых рук фермера до вашего стола. Натуральные корма. Без химии. С любовью к природе.</p>
+          <div class="hero-actions">
+            <a href="catalog.html" class="btn-primary">Перейти в каталог →</a>
+            <a href="about.html" class="btn-outline">О нас</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>12+</strong><span>лет опыта</span></div>
+            <div class="stat-sep"></div>
+            <div class="stat"><strong>4</strong><span>категории</span></div>
+            <div class="stat-sep"></div>
+            <div class="stat"><strong>100%</strong><span>натурально</span></div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-img-wrap">
+            <img src="img/почему мы.png" alt="почему мы">
+          </div>
+          <div class="hero-badge">
+            <div>
+              <strong>Сезонный урожай</strong>
+              <span>каждый день свежий</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>100% натурально</h3>
+            <p>Наши животные питаются только натуральными кормами без ГМО и химических добавок</p>
+          </div>
+          <div class="feature-card">
+            <h3>Прямо с фермы</h3>
+            <p>От производителя к вам — никаких посредников, только свежесть и качество</p>
+          </div>
+          <div class="feature-card">
+            <h3>С заботой</h3>
+            <p>Каждый продукт создан с любовью и вниманием к деталям для вашего здоровья</p>
+          </div>
+          <div class="feature-card">
+            <h3>Быстрая доставка</h3>
+            <p>Доставляем заказы по городу в день оформления, чтобы продукты были максимально свежими</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Наш каталог</h2>
+          <p class="section-subtitle">Четыре категории натуральной продукции</p>
+        </div>
+        <div class="categories-grid">
+          <a href="catalog.html?cat=dairy" class="cat-card cat-dairy">
+            <h3>Молочная продукция</h3>
+            <p>Молоко, масло, творог, сметана</p>
+            <span class="cat-arrow">→</span>
+          </a>
+          <a href="catalog.html?cat=meat" class="cat-card cat-meat">
+            <h3>Мясная продукция</h3>
+            <p>Говядина, свинина, птица</p>
+            <span class="cat-arrow">→</span>
+          </a>
+          <a href="catalog.html?cat=grains" class="cat-card cat-grains">
+            <h3>Крупы</h3>
+            <p>Иркутские фермеры</p>
+            <span class="cat-arrow">→</span>
+          </a>
+          <a href="catalog.html?cat=fertilizer" class="cat-card cat-fertilizer">
+            <h3>Удобрения</h3>
+            <p>Органика для вашего огорода</p>
+            <span class="cat-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR PRODUCTS -->
+    <section class="popular-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Популярные товары</h2>
+          <a href="catalog.html" class="view-all">Смотреть все →</a>
+        </div>
+        <div class="products-grid" id="popularGrid"></div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+      <div class="container">
+        <div class="cta-inner">
+          <div class="cta-text">
+            <h2>Первый заказ со скидкой 10%</h2>
+            <p>Зарегистрируйтесь и получите промокод на первую покупку</p>
+          </div>
+          <a href="catalog.html" class="btn-primary btn-lg">Начать покупки</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/optimization.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Render popular products (first 4 from different categories)
+      const popular = [1, 7, 12, 18];
+      const grid = document.getElementById('popularGrid');
+      if (grid) {
+        grid.innerHTML = popular
+          .map(id => PRODUCTS.find(p => p.id === id))
+          .filter(Boolean)
+          .map(renderProductCard)
+          .join('');
+      }
+    });
+  </script>
+</body>
+</html>
